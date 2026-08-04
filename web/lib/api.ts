@@ -122,12 +122,12 @@ export function validateUsername(name: string): string | null {
   return null;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
 
 export async function apiGet<T>(path: string): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+    res = await fetch(`${API_BASE}/api${path}`, { cache: "no-store" });
   } catch {
     throw new ApiError("Could not reach the analytics API.");
   }
