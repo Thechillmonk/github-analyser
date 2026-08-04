@@ -132,6 +132,9 @@ export async function apiGet<T>(path: string): Promise<T> {
     throw new ApiError("Could not reach the analytics API.");
   }
   if (!res.ok) {
+    if (res.status === 404) {
+      throw new ApiError("No GitHub user found — double-check the username spelling.");
+    }
     let detail = "Unknown error";
     try {
       const body = await res.json();
