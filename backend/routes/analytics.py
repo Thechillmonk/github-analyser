@@ -123,19 +123,41 @@ async def compare_developers(user1: str, user2: str):
 
         user1_score = analytics_service.calculate_developer_score(user1_data["repositories"], user1_data["profile"], user1_commits)
         user2_score = analytics_service.calculate_developer_score(user2_data["repositories"], user2_data["profile"], user2_commits)
+
+        user1_repos = []
+        for repo in user1_data["repositories"]:
+            repo["quality_score"] = analytics_service.calculate_repository_quality(
+                repo.get("stars", 0),
+                repo.get("forks", 0),
+                repo.get("commits_count", 0),
+                repo.get("contributors_count", 0)
+            )
+            user1_repos.append(repo)
+
+        user2_repos = []
+        for repo in user2_data["repositories"]:
+            repo["quality_score"] = analytics_service.calculate_repository_quality(
+                repo.get("stars", 0),
+                repo.get("forks", 0),
+                repo.get("commits_count", 0),
+                repo.get("contributors_count", 0)
+            )
+            user2_repos.append(repo)
         
         return {
             "user1": {
                 "username": user1,
                 "profile": user1_data["profile"],
                 "score": user1_score,
-                "repositories": len(user1_data["repositories"])
+                "repositories": len(user1_data["repositories"]),
+                "repo_details": user1_repos
             },
             "user2": {
                 "username": user2,
                 "profile": user2_data["profile"],
                 "score": user2_score,
-                "repositories": len(user2_data["repositories"])
+                "repositories": len(user2_data["repositories"]),
+                "repo_details": user2_repos
             }
         }
     except Exception as e:

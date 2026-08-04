@@ -1,0 +1,4 @@
+reflex>=0.9.7
+httpx>=0.25
+plotly>=5.18
+pydantic>=2.9
