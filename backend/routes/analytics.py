@@ -75,8 +75,14 @@ async def get_repository_analytics(username: str, db: Session = Depends(get_db))
         repo_analytics = []
         
         for repo in repos:
-            commits = await github_service.get_repo_commits(username, repo["name"])
-            contributors = await github_service.get_repo_contributors(username, repo["name"])
+            try:
+                commits = await github_service.get_repo_commits(username, repo["name"])
+            except:
+                commits = []
+            try:
+                contributors = await github_service.get_repo_contributors(username, repo["name"])
+            except:
+                contributors = []
             
             quality_score = analytics_service.calculate_repository_quality(
                 repo["stargazers_count"],

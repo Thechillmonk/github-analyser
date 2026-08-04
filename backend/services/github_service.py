@@ -43,8 +43,14 @@ class GitHubService:
         
         repo_data = []
         for repo in repos:
-            commits = await self.get_repo_commits(username, repo["name"])
-            contributors = await self.get_repo_contributors(username, repo["name"])
+            try:
+                commits = await self.get_repo_commits(username, repo["name"])
+            except:
+                commits = []
+            try:
+                contributors = await self.get_repo_contributors(username, repo["name"])
+            except:
+                contributors = []
             repo_data.append({
                 "name": repo["name"],
                 "stars": repo["stargazers_count"],
