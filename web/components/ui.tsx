@@ -1,4 +1,6 @@
-import { ReactNode } from "react";
+"use client";
+
+import { ReactNode, useState } from "react";
 
 export function SectionHeader({ children }: { children: ReactNode }) {
   return (
@@ -46,6 +48,47 @@ export function ScoreBar({
   );
 }
 
+export function Avatar({
+  url,
+  username,
+  className = "",
+}: {
+  url: string;
+  username: string;
+  className?: string;
+}) {
+  const [index, setIndex] = useState(0);
+  const [broken, setBroken] = useState(false);
+  const candidates = [
+    url,
+    `https://avatars.githubusercontent.com/${username}`,
+    `https://github.com/${username}.png`,
+  ].filter((value, i, all) => value && all.indexOf(value) === i);
+
+  if (broken) {
+    return (
+      <div
+        className={`flex items-center justify-center rounded-full border border-zinc-700 bg-zinc-800 font-grotesk font-bold text-amber-400 ${className}`}
+      >
+        {(username[0] ?? "?").toUpperCase()}
+      </div>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={candidates[index]}
+      alt={username}
+      className={`object-cover ${className}`}
+      onError={() => {
+        if (index < candidates.length - 1) setIndex(index + 1);
+        else setBroken(true);
+      }}
+    />
+  );
+}
+
 export function UserCard({
   avatarUrl,
   name,
@@ -66,12 +109,7 @@ export function UserCard({
   return (
     <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
       <div className="flex items-start gap-4">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={avatarUrl || `https://avatars.githubusercontent.com/${username}`}
-          alt={username}
-          className="h-16 w-16 rounded-full border border-zinc-700"
-        />
+        <Avatar url={avatarUrl} username={username} className="h-16 w-16 rounded-full border border-zinc-700" />
         <div>
           <div className="font-grotesk text-xl font-bold">{name || username}</div>
           <div className="text-sm text-zinc-500">@{username}</div>

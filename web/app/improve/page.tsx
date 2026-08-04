@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { ApiError, GAP_LABELS, ImprovePayload, getImprovement, validateUsername } from "@/lib/api";
-import { EmptyBox, ErrorBox, LoadingBox, Pill, PriorityPill, SectionHeader, StatCard, UserCard } from "@/components/ui";
+import { EmptyBox, ErrorBox, LoadingBox, Pill, PriorityPill, SectionHeader, StatCard, UserCard, Avatar } from "@/components/ui";
 
 export default function ImprovePage() {
   const [username, setUsername] = useState("");
@@ -101,12 +101,7 @@ export default function ImprovePage() {
               <SectionHeader>Top Developer Benchmarks</SectionHeader>
               {data.benchmarks.map((b) => (
                 <div key={b.username} className="flex items-center gap-3 border-b border-zinc-800 py-2.5 last:border-b-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={b.avatar_url}
-                    alt={b.username}
-                    className="h-8 w-8 rounded-full border border-zinc-700"
-                  />
+                  <Avatar url={b.avatar_url} username={b.username} className="h-8 w-8 rounded-full border border-zinc-700" />
                   <div>
                     <div className="text-sm font-medium text-zinc-200">{b.username}</div>
                     <div className="text-xs text-zinc-500">
